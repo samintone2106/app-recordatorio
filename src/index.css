@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #f8fafc;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(91,134,255,0.22), transparent 55%),
+    radial-gradient(900px 700px at 110% 10%, rgba(198,93,255,0.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(23,45,143,0.32), transparent 60%),
+    #0b1124;
+  background-attachment: fixed;
+}
+
+html.light body {
+  color: #0f172a;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(91,134,255,0.22), transparent 55%),
+    radial-gradient(900px 700px at 110% 10%, rgba(198,93,255,0.18), transparent 55%),
+    #f5f7ff;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+/* Glass surface */
+@layer components {
+  .glass {
+    @apply bg-surface-900/50 backdrop-blur-xl border border-white/10;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255,255,255,0.06),
+      0 10px 40px -12px rgba(0,0,0,0.45);
+  }
+  .glass-soft {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-300 via-white to-accent-300;
+  }
+  .shimmer {
+    background-image: linear-gradient(
+      110deg,
+      rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0.12) 50%,
+      rgba(255,255,255,0) 60%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+  .hairline {
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+}
+
+/* Aurora blobs */
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+.aurora::before {
+  background: radial-gradient(circle, #5b86ff 0%, transparent 60%);
+  top: -10rem; left: -10rem;
+}
+.aurora::after {
+  background: radial-gradient(circle, #c65dff 0%, transparent 60%);
+  bottom: -12rem; right: -12rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
